@@ -11,10 +11,10 @@ def salvar_grafico_individual(ticker, df_mensal, previsao, data_corte, periodos_
     df_gabarito = df_mensal.loc[data_corte:] 
 
     # 1. Linhas
-    plt.plot(df_treino.index, df_treino['Valor_Cota'], label='Histórico (Treino)', color='#002855', linewidth=2)
+    plt.plot(df_treino.index, df_treino['Valor_Cota'], label='Histórico', color='#002855', linewidth=2)
     
     if not df_gabarito.empty:
-        plt.plot(df_gabarito.index, df_gabarito['Valor_Cota'], label='Realidade (Gabarito)', color='#008000', linewidth=2, marker='o')
+        plt.plot(df_gabarito.index, df_gabarito['Valor_Cota'], label='Realidade', color='#008000', linewidth=2, marker='o')
 
     plt.plot(previsao.index, previsao, label=f'Previsão ({periodos_previsao} Meses)', color='#EC7000', linewidth=2, linestyle='--', marker='o')
     plt.axvline(pd.to_datetime(data_corte), color='red', linestyle=':', linewidth=2, label='Fim Treino / Início Previsão')
@@ -24,9 +24,10 @@ def salvar_grafico_individual(ticker, df_mensal, previsao, data_corte, periodos_
     plt.xlim(left=pd.to_datetime(data_zoom))
     
     # 3. Força o Eixo X a mostrar TODOS os meses um por um
+    ax = plt.gca()
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%b/%y')) # Formata o texto. Ex: Nov/25
-    plt.xticks(rotation=45) 
+    plt.xticks(rotation=45)
 
     # Estilização
     nome_fundo = ticker.replace('.SA', '')

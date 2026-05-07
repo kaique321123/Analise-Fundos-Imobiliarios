@@ -56,3 +56,7 @@ for ticker in tickers:
     salvar_grafico_individual(ticker, df_mensal, previsao, data_corte, periodos_previsao, texto_pvp)
     
     relatorio[ticker] = status
+
+print("\n=== RELATÓRIO FINAL ===")
+for ticker, status in relatorio.items():
+    print(f"{ticker} - {status}")
